@@ -1,22 +1,30 @@
 # asciioo 🤧
 
-A simple VS Code extension for converting between ASCII text and hexadecimal representations.
+A small collection of useful text transformation commands for VS Code. Select text in
+the editor, run a command, and asciioo replaces the selection with the converted result.
 
 ## Features
 
-This extension provides two main conversion commands:
+This extension currently provides three commands:
 
 - **ASCII to Hex**: Converts selected ASCII text to its hexadecimal representation
 - **Hex to ASCII**: Converts selected hexadecimal values to ASCII text
+- **Escaped JSON to JSON**: Converts a JSON-encoded string containing escaped JSON into
+  regular JSON
+- **JSON to Escaped JSON**: Converts regular JSON into a JSON-encoded string with escaped
+  JSON content
 
 ### How to Use
 
 1. Select the text you want to convert in your editor
 2. Open the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`)
-3. Type either:
+3. Type one of the following commands:
    - "ASCII to Hex" to convert ASCII text to hexadecimal
    - "Hex to ASCII" to convert hexadecimal to ASCII text
-4. The selected text will be replaced with the converted result
+   - "Escaped JSON to JSON" to unescape JSON-encoded JSON
+   - "JSON to Escaped JSON" to escape regular JSON as JSON-encoded text
+4. The selected text will be replaced with the converted result. For both JSON
+   commands, leaving text unselected converts the entire active file.
 
 ### Examples
 
@@ -27,6 +35,14 @@ This extension provides two main conversion commands:
 **Hex to ASCII conversion:**
 - Input: `48656c6c6f`
 - Output: `Hello`
+
+**Escaped JSON to JSON conversion:**
+- Input: `"{\"name\":\"asciioo\"}"`
+- Output: `{"name":"asciioo"}`
+
+**JSON to Escaped JSON conversion:**
+- Input: `{"name":"asciioo"}`
+- Output: `"{\"name\":\"asciioo\"}"`
 
 ## Install
 
@@ -57,8 +73,11 @@ npm run install-ext
 ## Known Issues
 
 - Hex to ASCII conversion expects valid hexadecimal input (spaces are automatically removed)
+- Escaped JSON to JSON conversion expects the selected text to be a JSON string whose
+  contents are themselves valid JSON
+- JSON to Escaped JSON conversion expects valid JSON input
 - Non-printable ASCII characters may not display correctly in the editor
 
 ---
 
-**Enjoy converting between ASCII and hex!**
+**Enjoy transforming text!**

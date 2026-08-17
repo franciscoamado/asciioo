@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Nothing planned
 
+## [0.1.0] - 2026-08-17
+
+### Added
+
+- Escaped JSON to JSON conversion command (`asciioo.escapedJsonToJson`)
+- JSON to Escaped JSON conversion command (`asciioo.jsonToEscapedJson`)
+- Whole-file conversion when no text is selected for both JSON commands
+
 ## [0.0.1] - 2025-08-27
 
 ### Added

@@ -2,7 +2,7 @@
   "name": "asciioo",
   "displayName": "asciioo 🤧",
   "description": "ASCII to HEX (and back again) converter",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "engines": {
     "vscode": "^1.103.0"
   },
@@ -29,6 +29,14 @@
       {
         "command": "asciioo.asciiToHex",
         "title": "ASCII to Hex"
+      },
+      {
+        "command": "asciioo.escapedJsonToJson",
+        "title": "Escaped JSON to JSON"
+      },
+      {
+        "command": "asciioo.jsonToEscapedJson",
+        "title": "JSON to Escaped JSON"
       }
     ]
   },
@@ -39,7 +47,7 @@
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src",
     "test": "vscode-test",
-    "install-ext": "code --install-extension asciioo-0.0.1.vsix"
+    "install-ext": "code --install-extension asciioo-0.1.0.vsix"
   },
   "devDependencies": {
     "@types/vscode": "^1.103.0",
