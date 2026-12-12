@@ -8,11 +8,14 @@ export function escapedJsonToJson(input: string): string {
 		throw new Error('Expected escaped JSON to be a JSON string');
 	}
 
-	return JSON.stringify(JSON.parse(escapedJson));
+	// Validate the payload, then keep the original text to avoid rounding numbers.
+	JSON.parse(escapedJson);
+	return escapedJson;
 }
 
 export function jsonToEscapedJson(input: string): string {
-	return JSON.stringify(JSON.stringify(JSON.parse(input)));
+	JSON.parse(input);
+	return JSON.stringify(input);
 }
 
 // This method is called when your extension is activated
@@ -70,7 +73,7 @@ export function activate(context: vscode.ExtensionContext) {
 
 		try {
 			const json = escapedJsonToJson(selectedText);
-			editor.edit(editBuilder => {
+			return editor.edit(editBuilder => {
 				editBuilder.replace(range, json);
 			});
 		} catch {
@@ -93,7 +96,7 @@ export function activate(context: vscode.ExtensionContext) {
 
 		try {
 			const escapedJson = jsonToEscapedJson(selectedText);
-			editor.edit(editBuilder => {
+			return editor.edit(editBuilder => {
 				editBuilder.replace(range, escapedJson);
 			});
 		} catch {

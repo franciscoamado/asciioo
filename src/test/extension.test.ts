@@ -28,6 +28,42 @@ suite('Extension Test Suite', () => {
 		assert.strictEqual(jsonToEscapedJson('{"name":"asciioo","items":[1,2]}'), '"{\\"name\\":\\"asciioo\\",\\"items\\":[1,2]}"');
 	});
 
+	test('Preserves the original JSON text in both directions', () => {
+		const json = '{\n  "id": 9007199254740993,\n  "scale": 1.00,\n  "label": "a\\n\\"b\\""\n}';
+		const escaped = JSON.stringify(json);
+
+		assert.strictEqual(jsonToEscapedJson(json), escaped);
+		assert.strictEqual(escapedJsonToJson(escaped), json);
+	});
+
+	test('Rejects an escaped string with invalid inner JSON', () => {
+		assert.throws(() => escapedJsonToJson(JSON.stringify('{"id":}')), SyntaxError);
+	});
+
+	test('Preserves large IDs when transforming the whole editor', async () => {
+		const json = '{"id":9007199254740993}';
+		const document = await vscode.workspace.openTextDocument({ content: json, language: 'json' });
+		const editor = await vscode.window.showTextDocument(document);
+		editor.selection = new vscode.Selection(0, 0, 0, 0);
+
+		await vscode.commands.executeCommand('asciioo.jsonToEscapedJson');
+		assert.strictEqual(document.getText(), JSON.stringify(json));
+
+		editor.selection = new vscode.Selection(0, 0, 0, 0);
+		await vscode.commands.executeCommand('asciioo.escapedJsonToJson');
+		assert.strictEqual(document.getText(), json);
+	});
+
+	test('Only transforms the selected text when there is a selection', async () => {
+		const json = '{"id":9007199254740993}';
+		const document = await vscode.workspace.openTextDocument({ content: 'before ' + json + ' after' });
+		const editor = await vscode.window.showTextDocument(document);
+		editor.selection = new vscode.Selection(0, 7, 0, 7 + json.length);
+
+		await vscode.commands.executeCommand('asciioo.jsonToEscapedJson');
+		assert.strictEqual(document.getText(), 'before ' + JSON.stringify(json) + ' after');
+	});
+
 	test('Rejects invalid normal JSON', () => {
 		assert.throws(() => jsonToEscapedJson('not json'));
 	});
